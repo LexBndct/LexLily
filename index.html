@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bunga Abadi untuk Asyifa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --sky1:#1a0533;
+  --sky2:#2d0a4e;
+  --sky3:#4a1a6e;
+  --sky4:#7a3a9e;
+  --sky5:#c06ed4;
+  --sky6:#f0a8c8;
+  --sky7:#ffd6e8;
+  --grass1:#0a2a0a;
+  --grass2:#1a4a10;
+  --grass3:#2a6a18;
+  --pink1:#f9d1ff;
+  --pink2:#f0a0f0;
+  --pink3:#d050d0;
+  --pink4:#8a208a;
+  --gold:#ffd060;
+  --gold2:#ffaa00;
+}
+
+html, body {
+  width:100%; height:100%;
+  overflow:hidden;
+  background:#1a0533;
+  font-family:'Cormorant Garamond', serif;
+  cursor:none;
+}
+
+/* ===== CUSTOM CURSOR ===== */
+#cursor {
+  position:fixed; width:18px; height:18px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(255,182,255,0.9), rgba(255,100,255,0.3));
+  pointer-events:none; z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform 0.08s ease, width 0.2s, height 0.2s;
+  box-shadow:0 0 10px rgba(255,150,255,0.7);
+}
+#cursor.big { width:36px; height:36px; }
+#cursor-trail {
+  position:fixed; width:8px; height:8px; border-radius:50%;
+  background:rgba(255,182,255,0.4);
+  pointer-events:none; z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:left 0.18s ease, top 0.18s ease;
+}
+
+/* ===== MAIN GARDEN ===== */
+#garden {
+  position:relative;
+  width:100vw; height:100vh;
+  overflow:hidden;
+}
+
+/* ===== SKY ===== */
+#sky {
+  position:absolute; top:0; left:0; width:100%; height:68%;
+  background:linear-gradient(180deg,
+    var(--sky1) 0%,
+    var(--sky2) 20%,
+    var(--sky3) 40%,
+    var(--sky4) 58%,
+    var(--sky5) 72%,
+    var(--sky6) 85%,
+    var(--sky7) 100%
+  );
+}
+
+/* ===== STARS CANVAS ===== */
+#starsCanvas {
+  position:absolute; top:0; left:0; width:100%; height:68%;
+  pointer-events:none;
+}
+
+/* ===== MOON ===== */
+#moon {
+  position:absolute;
+  top:clamp(20px,6vh,60px);
+  right:clamp(30px,8vw,120px);
+  width:clamp(60px,8vw,100px);
+  height:clamp(60px,8vw,100px);
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, #fffde0, #f8e88a, #e8c840);
+  box-shadow:0 0 clamp(20px,4vw,50px) rgba(255,230,100,0.5),
+             0 0 clamp(40px,8vw,100px) rgba(255,200,80,0.25);
+  animation:moonGlow 4s ease-in-out infinite alternate;
+}
+@keyframes moonGlow {
+  from { box-shadow:0 0 30px rgba(255,230,100,0.5), 0 0 80px rgba(255,200,80,0.2); }
+  to   { box-shadow:0 0 50px rgba(255,230,100,0.7), 0 0 120px rgba(255,200,80,0.35); }
+}
+#moon::before {
+  content:''; position:absolute;
+  width:28%; height:28%; border-radius:50%;
+  background:rgba(200,170,50,0.3);
+  top:20%; left:25%;
+}
+#moon::after {
+  content:''; position:absolute;
+  width:16%; height:16%; border-radius:50%;
+  background:rgba(200,170,50,0.25);
+  top:55%; left:58%;
+}
+
+/* ===== CLOUDS ===== */
+.cloud {
+  position:absolute;
+  border-radius:50px;
+  background:rgba(255,220,240,0.12);
+  filter:blur(8px);
+  animation:cloudDrift var(--cd,50s) linear infinite;
+}
+@keyframes cloudDrift {
+  from { transform:translateX(110vw); }
+  to   { transform:translateX(-110vw); }
+}
+
+/* ===== HILLS ===== */
+#hills {
+  position:absolute;
+  bottom:32%; left:0; width:100%; height:30%;
+  pointer-events:none;
+}
+
+/* ===== GROUND ===== */
+#ground {
+  position:absolute; bottom:0; left:0; width:100%; height:36%;
+  overflow:hidden;
+}
+#ground-top {
+  position:absolute; top:0; left:0; width:100%; height:45%;
+  background:linear-gradient(180deg, var(--grass3), var(--grass2));
+  border-radius:60% 60% 0 0 / 20px 20px 0 0;
+}
+#ground-body {
+  position:absolute; top:40%; left:0; width:100%; height:65%;
+  background:var(--grass1);
+}
+
+/* PATH */
+#path {
+  position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+  width:18%; height:100%;
+  background:linear-gradient(180deg,
+    rgba(200,160,100,0.5) 0%,
+    rgba(180,140,80,0.8) 50%,
+    rgba(160,120,60,1) 100%
+  );
+  clip-path:polygon(30% 0%, 70% 0%, 100% 100%, 0% 100%);
+}
+
+/* ===== SCENE SVG (grass & small plants) ===== */
+#scene-svg {
+  position:absolute; bottom:0; left:0;
+  width:100%; height:100%;
+  pointer-events:none;
+  overflow:visible;
+}
+
+/* ===== MAIN FLOWER CLUSTER (center) ===== */
+#flower-cluster {
+  position:absolute;
+  bottom:30%;
+  left:50%;
+  transform:translateX(-50%);
+  width:clamp(200px,40vw,420px);
+  height:clamp(250px,55vh,580px);
+  pointer-events:all;
+}
+#flower-cluster svg {
+  width:100%; height:100%;
+  overflow:visible;
+  cursor:pointer;
+  filter:drop-shadow(0 0 20px rgba(200,80,200,0.4));
+  transition:filter 0.3s;
+}
+#flower-cluster:hover svg {
+  filter:drop-shadow(0 0 40px rgba(220,100,220,0.7));
+}
+
+/* ===== SIDE FLOWERS ===== */
+#flower-left {
+  position:absolute;
+  bottom:28%;
+  left:clamp(10px,10vw,120px);
+  width:clamp(80px,14vw,160px);
+  height:clamp(120px,22vh,240px);
+  pointer-events:all;
+}
+#flower-left svg { width:100%; height:100%; overflow:visible; cursor:pointer; }
+
+#flower-right {
+  position:absolute;
+  bottom:27%;
+  right:clamp(10px,10vw,120px);
+  width:clamp(80px,14vw,160px);
+  height:clamp(120px,22vh,240px);
+  pointer-events:all;
+}
+#flower-right svg { width:100%; height:100%; overflow:visible; cursor:pointer; }
+
+/* ===== BUTTERFLIES ===== */
+.butterfly {
+  position:absolute;
+  pointer-events:none;
+  animation:butterflyFly var(--bf,12s) ease-in-out var(--bfd,0s) infinite;
+}
+@keyframes butterflyFly {
+  0%   { transform:translate(0,0) scaleX(1); }
+  25%  { transform:translate(var(--bx1),var(--by1)) scaleX(1); }
+  50%  { transform:translate(var(--bx2),var(--by2)) scaleX(-1); }
+  75%  { transform:translate(var(--bx3),var(--by3)) scaleX(-1); }
+  100% { transform:translate(0,0) scaleX(1); }
+}
+.bwing {
+  animation:wingFlap 0.25s ease-in-out infinite alternate;
+  transform-origin:center;
+}
+@keyframes wingFlap {
+  from { transform:scaleY(1); }
+  to   { transform:scaleY(0.3); }
+}
+
+/* ===== FIREFLIES ===== */
+.firefly {
+  position:absolute;
+  width:5px; height:5px; border-radius:50%;
+  background:#ffe080;
+  pointer-events:none;
+  animation:
+    fireflyMove var(--ffm,6s) ease-in-out var(--ffd,0s) infinite,
+    fireflyGlow 1.2s ease-in-out var(--ffgd,0s) infinite alternate;
+  box-shadow:0 0 6px #ffe080, 0 0 12px rgba(255,224,128,0.6);
+}
+@keyframes fireflyMove {
+  0%   { transform:translate(0,0); }
+  33%  { transform:translate(var(--fx1),var(--fy1)); }
+  66%  { transform:translate(var(--fx2),var(--fy2)); }
+  100% { transform:translate(0,0); }
+}
+@keyframes fireflyGlow {
+  from { opacity:0.2; box-shadow:0 0 4px #ffe080; }
+  to   { opacity:1;   box-shadow:0 0 10px #ffe080, 0 0 20px rgba(255,224,0,0.5); }
+}
+
+/* ===== STEM ANIMATION ===== */
+@keyframes stemSway {
+  0%,100% { transform:rotate(-1.5deg); transform-origin:bottom center; }
+  50%     { transform:rotate(1.5deg);  transform-origin:bottom center; }
+}
+.main-stem { animation:stemSway 4.5s ease-in-out infinite; }
+
+/* ===== PETAL ANIMATIONS ===== */
+@keyframes petalFloat {
+  0%,100% { transform:rotate(var(--pr)) translateY(0); }
+  50%     { transform:rotate(calc(var(--pr) + 4deg)) translateY(-5px); }
+}
+@keyframes bloomPetal {
+  0%   { transform:rotate(var(--pr)) scale(0.05); opacity:0; }
+  80%  { opacity:1; }
+  100% { transform:rotate(var(--pr)) scale(1); opacity:1; }
+}
+.petal-g {
+  transform-origin:var(--ptx,200px) var(--pty,200px);
+  animation:
+    bloomPetal 1.4s cubic-bezier(0.34,1.56,0.64,1) var(--pd,0s) both,
+    petalFloat 4s ease-in-out calc(var(--pd,0s) + 1.4s) infinite;
+}
+
+/* ===== LEAF ANIMATIONS ===== */
+@keyframes leafSway { 0%,100%{transform:rotate(0);} 50%{transform:rotate(5deg);} }
+.leaf-main  { animation:leafSway 6s ease-in-out infinite; }
+.leaf-main2 { animation:leafSway 6s ease-in-out 1s infinite reverse; }
+
+/* ===== POLLEN ===== */
+@keyframes pollenBob { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-7px);} }
+.pollen-stamen { animation:pollenBob 2.2s ease-in-out var(--ps,0s) infinite; }
+
+/* ===== FALLING PETALS ===== */
+@keyframes petalFall {
+  0%   { transform:translateY(-5vh) rotate(0deg) translateX(0); opacity:0; }
+  5%   { opacity:0.8; }
+  90%  { opacity:0.5; }
+  100% { transform:translateY(102vh) rotate(var(--rot,360deg)) translateX(var(--dx,40px)); opacity:0; }
+}
+.fall-petal {
+  position:fixed; pointer-events:none; z-index:5;
+  border-radius:60% 0 60% 0;
+  animation:petalFall var(--fpd,9s) linear var(--fpde,0s) infinite;
+}
+
+/* ===== MESSAGE BUTTON ===== */
+#msg-btn {
+  position:fixed;
+  bottom:clamp(16px,4vh,32px);
+  left:50%; transform:translateX(-50%);
+  z-index:200;
+  background:rgba(30,5,50,0.75);
+  border:1.5px solid rgba(220,120,255,0.6);
+  color:#f9d1ff;
+  font-family:'Playfair Display', serif;
+  font-style:italic;
+  font-size:clamp(13px,2vw,17px);
+  padding:clamp(10px,2vh,16px) clamp(24px,5vw,44px);
+  border-radius:50px;
+  cursor:pointer;
+  backdrop-filter:blur(12px);
+  box-shadow:0 0 20px rgba(180,60,220,0.35), inset 0 0 20px rgba(180,60,220,0.08);
+  letter-spacing:1.5px;
+  transition:all 0.3s ease;
+  animation:btnAppear 1s ease 3s both, btnPulse 3s ease-in-out 4s infinite;
+}
+@keyframes btnAppear {
+  from { opacity:0; transform:translateX(-50%) translateY(20px); }
+  to   { opacity:1; transform:translateX(-50%) translateY(0); }
+}
+@keyframes btnPulse {
+  0%,100% { box-shadow:0 0 20px rgba(180,60,220,0.35), inset 0 0 20px rgba(180,60,220,0.08); }
+  50%     { box-shadow:0 0 35px rgba(200,80,255,0.6), inset 0 0 30px rgba(200,80,255,0.15); }
+}
+#msg-btn:hover {
+  background:rgba(80,10,120,0.85);
+  border-color:rgba(255,160,255,0.9);
+  color:#fff;
+  transform:translateX(-50%) scale(1.05);
+  box-shadow:0 0 50px rgba(200,80,255,0.7);
+}
+
+/* ===== LOVE LETTER OVERLAY ===== */
+#love-overlay {
+  position:fixed; inset:0; z-index:500;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(5,0,15,0.85);
+  backdrop-filter:blur(10px);
+  opacity:0; pointer-events:none;
+  transition:opacity 0.6s ease;
+}
+#love-overlay.active { opacity:1; pointer-events:all; }
+
+#love-card {
+  position:relative;
+  background: 
+    linear-gradient(145deg, rgba(20, 5, 40, 0.65) 0%, rgba(60, 10, 80, 0.65) 100%),
+    url('asyifaLily.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border:1px solid rgba(220,120,255,0.4);
+  border-radius:20px;
+  padding:clamp(28px,5vw,56px) clamp(24px,6vw,64px);
+  max-width:clamp(300px,85vw,560px);
+  width:90%;
+  text-align:center;
+  box-shadow:0 0 60px rgba(180,60,220,0.4), inset 0 0 60px rgba(180,60,220,0.05);
+  animation:cardEntrance 0.7s cubic-bezier(0.34,1.4,0.64,1) both;
+}
+@keyframes cardEntrance {
+  from { transform:scale(0.6) translateY(40px); opacity:0; }
+  to   { transform:scale(1) translateY(0); opacity:1; }
+}
+
+.card-deco {
+  font-size:clamp(22px,4vw,36px);
+  opacity:0.7; letter-spacing:12px;
+  margin-bottom:clamp(10px,2vh,20px);
+  animation:decoPulse 2.5s ease-in-out infinite alternate;
+}
+@keyframes decoPulse { from{opacity:0.5;} to{opacity:1;} }
+
+.card-title {
+  font-family:'Playfair Display', serif;
+  font-size:clamp(22px,4.5vw,42px);
+  font-weight:700;
+  color:#f9d1ff;
+  text-shadow:0 0 20px rgba(220,120,255,0.8);
+  margin-bottom:clamp(6px,1.5vh,14px);
+  line-height:1.2;
+}
+.card-sub {
+  font-family:'Playfair Display', serif;
+  font-style:italic;
+  font-size:clamp(13px,2vw,19px);
+  color:#c8a8e9;
+  margin-bottom:clamp(16px,3vh,32px);
+  opacity:0.85;
+}
+.card-body {
+  font-family:'Cormorant Garamond', serif;
+  font-size:clamp(14px,2.2vw,20px);
+  color:#e8d0f8;
+  line-height:1.9;
+  font-style:italic;
+  margin-bottom:clamp(16px,3vh,30px);
+  opacity:0;
+  animation:fadeUp 1s ease 0.5s both;
+}
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(14px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.card-from {
+  font-family:'Playfair Display', serif;
+  font-size:clamp(14px,2.2vw,20px);
+  color:#ffd060;
+  font-style:italic;
+  letter-spacing:2px;
+  opacity:0;
+  animation:fadeUp 1s ease 1.2s both;
+}
+.card-divider {
+  width:60%; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(200,100,255,0.5), transparent);
+  margin:clamp(12px,2.5vh,24px) auto;
+}
+
+#close-btn {
+  margin-top:clamp(16px,3vh,28px);
+  background:transparent;
+  border:1px solid rgba(200,100,255,0.5);
+  color:#c8a8e9;
+  font-family:'Cormorant Garamond', serif;
+  font-size:clamp(12px,1.8vw,15px);
+  padding:8px 28px;
+  border-radius:50px;
+  cursor:pointer;
+  letter-spacing:1.5px;
+  transition:all 0.3s;
+}
+#close-btn:hover { background:rgba(200,100,255,0.15); color:#fff; }
+
+/* ===== PARTICLES ===== */
+@keyframes sparkFly {
+  0%   { opacity:1; transform:translate(0,0) scale(1); }
+  100% { opacity:0; transform:translate(var(--spx),var(--spy)) scale(0); }
+}
+.spark-p {
+  position:fixed; pointer-events:none; z-index:9997;
+  border-radius:50%;
+  animation:sparkFly 0.9s ease-out forwards;
+}
+
+@keyframes heartRise {
+  0%   { opacity:1; transform:translate(0,0) scale(0.5); }
+  60%  { opacity:1; transform:translate(var(--hx), calc(var(--hy) - 60px)) scale(1.3); }
+  100% { opacity:0; transform:translate(var(--hx), calc(var(--hy) - 120px)) scale(0.8); }
+}
+.heart-r {
+  position:fixed; pointer-events:none; z-index:9998;
+  font-size:clamp(16px,3vw,26px);
+  animation:heartRise 1.4s ease-out forwards;
+}
+
+@keyframes rippleOut {
+  0%   { transform:translate(-50%,-50%) scale(0); opacity:0.7; }
+  100% { transform:translate(-50%,-50%) scale(4); opacity:0; }
+}
+.ripple {
+  position:fixed; pointer-events:none; z-index:9996;
+  width:60px; height:60px; border-radius:50%;
+  border:2px solid rgba(220,120,255,0.7);
+  animation:rippleOut 0.9s ease-out forwards;
+}
+
+/* ===== GARDEN TITLE ===== */
+#garden-title {
+  position:fixed;
+  top:clamp(12px,3vh,28px);
+  left:50%; transform:translateX(-50%);
+  z-index:100;
+  font-family:'Playfair Display', serif;
+  font-style:italic;
+  font-size:clamp(13px,2vw,18px);
+  color:rgba(240,210,255,0.65);
+  letter-spacing:3px;
+  text-shadow:0 0 15px rgba(200,100,255,0.5);
+  pointer-events:none;
+  animation:fadeUp 1s ease 2.5s both;
+  white-space:nowrap;
+}
+
+/* ===== TOOLTIP ===== */
+#tooltip {
+  position:fixed; pointer-events:none; z-index:8000;
+  background:rgba(20,5,35,0.85);
+  border:1px solid rgba(200,100,255,0.4);
+  color:#e8d0f8;
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:13px;
+  padding:6px 14px;
+  border-radius:20px;
+  backdrop-filter:blur(8px);
+  opacity:0;
+  transition:opacity 0.3s;
+  transform:translate(-50%,-140%);
+  letter-spacing:0.8px;
+  white-space:nowrap;
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+
+<!-- GARDEN TITLE -->
+<div id="garden-title">✦Bunga Abadi ✦</div>
+
+<!-- MAIN SCENE -->
+<div id="garden">
+
+  <!-- SKY -->
+  <div id="sky"></div>
+  <canvas id="starsCanvas"></canvas>
+
+  <!-- MOON -->
+  <div id="moon"></div>
+
+  <!-- CLOUDS -->
+  <div class="cloud" style="width:clamp(120px,20vw,240px);height:clamp(40px,5vh,60px);top:12%;right:-10%;--cd:60s;animation-delay:-20s;"></div>
+  <div class="cloud" style="width:clamp(80px,12vw,160px);height:clamp(28px,3.5vh,45px);top:20%;left:-5%;--cd:80s;animation-delay:-35s;"></div>
+  <div class="cloud" style="width:clamp(60px,9vw,120px);height:clamp(22px,2.8vh,36px);top:8%;left:20%;--cd:70s;animation-delay:-10s;"></div>
+
+  <!-- HILLS SVG -->
+  <svg id="hills" viewBox="0 0 1440 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,300 Q180,80 360,160 Q540,240 720,100 Q900,0 1080,120 Q1260,220 1440,80 L1440,300Z"
+          fill="rgba(30,8,55,0.7)"/>
+    <path d="M0,300 Q200,140 400,200 Q600,260 800,150 Q1000,60 1200,180 Q1350,260 1440,160 L1440,300Z"
+          fill="rgba(20,10,40,0.85)"/>
+    <path d="M0,300 Q300,180 500,230 Q700,280 900,200 Q1100,130 1300,220 L1440,200 L1440,300Z"
+          fill="rgba(10,5,20,0.95)"/>
+    <!-- Trees silhouette left -->
+    <g fill="#060312" opacity="0.95">
+      <rect x="30" y="185" width="10" height="80"/>
+      <ellipse cx="35" cy="178" rx="28" ry="42"/>
+      <rect x="80" y="195" width="8" height="70"/>
+      <ellipse cx="84" cy="188" rx="22" ry="35"/>
+      <rect x="130" y="200" width="10" height="65"/>
+      <ellipse cx="135" cy="193" rx="25" ry="38"/>
+      <rect x="185" y="210" width="7" height="55"/>
+      <ellipse cx="188" cy="204" rx="18" ry="28"/>
+    </g>
+    <!-- Trees silhouette right -->
+    <g fill="#060312" opacity="0.95">
+      <rect x="1240" y="195" width="10" height="70"/>
+      <ellipse cx="1245" cy="188" rx="24" ry="36"/>
+      <rect x="1290" y="190" width="9" height="75"/>
+      <ellipse cx="1295" cy="183" rx="26" ry="40"/>
+      <rect x="1345" y="200" width="10" height="65"/>
+      <ellipse cx="1350" cy="193" rx="22" ry="33"/>
+      <rect x="1395" y="205" width="8" height="60"/>
+      <ellipse cx="1399" cy="199" rx="19" ry="29"/>
+    </g>
+  </svg>
+
+  <!-- GROUND -->
+  <div id="ground">
+    <div id="ground-top"></div>
+    <div id="ground-body"></div>
+    <div id="path"></div>
+  </div>
+
+  <!-- SCENE SVG — grass & small plants -->
+  <svg id="scene-svg" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="g1" cx="50%" cy="0%" r="100%">
+        <stop offset="0%" stop-color="#fff0ff"/>
+        <stop offset="35%" stop-color="#f0a0f0"/>
+        <stop offset="100%" stop-color="#b030b0"/>
+      </radialGradient>
+    </defs>
+    <!-- Grass blades -->
+    <g stroke="#2a6a18" stroke-width="2" fill="none" opacity="0.8">
+      <path d="M100,380 Q95,350 90,320"/>
+      <path d="M105,380 Q112,345 118,310"/>
+      <path d="M115,382 Q110,355 106,330"/>
+      <path d="M200,378 Q195,348 192,318"/>
+      <path d="M210,380 Q218,342 224,305"/>
+      <path d="M1230,378 Q1226,350 1222,322"/>
+      <path d="M1245,380 Q1250,348 1255,315"/>
+      <path d="M1260,379 Q1255,352 1250,328"/>
+      <path d="M1330,381 Q1325,352 1320,325"/>
+      <path d="M1350,378 Q1357,345 1362,312"/>
+    </g>
+    <!-- Small scattered flowers left -->
+    <g>
+      <circle cx="160" cy="350" r="8" fill="#d050d0" opacity="0.7"/>
+      <circle cx="160" cy="350" r="4" fill="#ffd060"/>
+      <circle cx="220" cy="340" r="6" fill="#e080e0" opacity="0.65"/>
+      <circle cx="220" cy="340" r="3" fill="#ffd060"/>
+      <circle cx="80" cy="360" r="5" fill="#c040c0" opacity="0.6"/>
+      <circle cx="80" cy="360" r="2.5" fill="#ffd060"/>
+    </g>
+    <!-- Small scattered flowers right -->
+    <g>
+      <circle cx="1280" cy="345" r="7" fill="#d050d0" opacity="0.7"/>
+      <circle cx="1280" cy="345" r="3.5" fill="#ffd060"/>
+      <circle cx="1360" cy="355" r="6" fill="#e080e0" opacity="0.65"/>
+      <circle cx="1360" cy="355" r="3" fill="#ffd060"/>
+      <circle cx="1420" cy="348" r="5" fill="#c040c0" opacity="0.6"/>
+      <circle cx="1420" cy="348" r="2.5" fill="#ffd060"/>
+    </g>
+  </svg>
+
+  <!-- SIDE FLOWER LEFT -->
+  <div id="flower-left">
+    <svg viewBox="0 0 160 240" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="lg1" cx="50%" cy="0%" r="100%">
+          <stop offset="0%" stop-color="#ffe8ff"/>
+          <stop offset="100%" stop-color="#c040c0"/>
+        </radialGradient>
+      </defs>
+      <g class="main-stem">
+        <!-- Stem -->
+        <path d="M78 235 C76 200 72 160 76 130 C78 115 79 105 78 90" stroke="#2d6a18" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <!-- Leaves -->
+        <path d="M76 160 C55 145 35 140 22 135 C40 128 62 135 76 150Z" fill="#2a6020" class="leaf-main"/>
+        <path d="M78 130 C99 118 118 112 132 108 C115 102 96 110 78 125Z" fill="#2a6020" class="leaf-main2"/>
+        <!-- 6 Petals -->
+        <g style="transform-origin:78px 90px;">
+          <g class="petal-g" style="--pr:0deg;--pd:0.2s;--ptx:78px;--pty:90px;">
+            <path d="M78 90 C73 78 70 60 72 44 C74 34 77 28 78 25 C79 28 82 34 84 44 C86 60 83 78 78 90Z" fill="url(#lg1)" stroke="#b030b0" stroke-width="0.6"/>
+            <circle cx="76" cy="55" r="2" fill="#8010a0" opacity="0.6"/>
+          </g>
+          <g class="petal-g" style="--pr:60deg;--pd:0.35s;--ptx:78px;--pty:90px;">
+            <path d="M78 90 C73 78 70 60 72 44 C74 34 77 28 78 25 C79 28 82 34 84 44 C86 60 83 78 78 90Z" fill="url(#lg1)" stroke="#b030b0" stroke-width="0.6"/>
+            <circle cx="76" cy="55" r="1.8" fill="#8010a0" opacity="0.55"/>
+          </g>
+          <g class="petal-g" style="--pr:120deg;--pd:0.5s;--ptx:78px;--pty:90px;">
+            <path d="M78 90 C73 78 70 60 72 44 C74 34 77 28 78 25 C79 28 82 34 84 44 C86 60 83 78 78 90Z" fill="url(#lg1)" stroke="#b030b0" stroke-width="0.6"/>
+          </g>
+          <g class="petal-g" style="--pr:180deg;--pd:0.65s;--ptx:78px;--pty:90px;">
+            <path d="M78 90 C73 78 70 60 72 44 C74 34 77 28 78 25 C79 28 82 34 84 44 C86 60 83 78 78 90Z" fill="url(#lg1)" stroke="#b030b0" stroke-width="0.6"/>
+          </g>
+          <g class="petal-g" style="--pr:240deg;--pd:0.8s;--ptx:78px;--pty:90px;">
+            <path d="M78 90 C73 78 70 60 72 44 C74 34 77 28 78 25 C79 28 82 34 84 44 C86 60 83 78 78 90Z" fill="url(#lg1)" stroke="#b030b0" stroke-width="0.6"/>
+          </g>
+          <g class="petal-g" style="--pr:300deg;--pd:0.95s;--ptx:78px;--pty:90px;">
+            <path d="M78 90 C73 78 70 60 72 44 C74 34 77 28 78 25 C79 28 82 34 84 44 C86 60 83 78 78 90Z" fill="url(#lg1)" stroke="#b030b0" stroke-width="0.6"/>
+          </g>
+        </g>
+        <!-- Center -->
+        <circle cx="78" cy="90" r="10" fill="#fff8c0" stroke="#c09000" stroke-width="0.8"/>
+        <circle cx="78" cy="90" r="5" fill="#ffd040"/>
+        <!-- Stamens -->
+        <g class="pollen-stamen" style="--ps:0s;"><line x1="78" y1="83" x2="78" y2="72" stroke="#b08000" stroke-width="1.2"/><circle cx="78" cy="71" r="2.8" fill="#ffd040"/></g>
+        <g class="pollen-stamen" style="--ps:0.4s;"><line x1="85" y1="86" x2="93" y2="77" stroke="#b08000" stroke-width="1.2"/><circle cx="94" cy="76" r="2.8" fill="#ffd040"/></g>
+        <g class="pollen-stamen" style="--ps:0.8s;"><line x1="71" y1="86" x2="63" y2="77" stroke="#b08000" stroke-width="1.2"/><circle cx="62" cy="76" r="2.8" fill="#ffd040"/></g>
+        <g class="pollen-stamen" style="--ps:1.2s;"><line x1="85" y1="94" x2="93" y2="103" stroke="#b08000" stroke-width="1.2"/><circle cx="94" cy="104" r="2.8" fill="#ffd040"/></g>
+        <g class="pollen-stamen" style="--ps:1.6s;"><line x1="71" y1="94" x2="63" y2="103" stroke="#b08000" stroke-width="1.2"/><circle cx="62" cy="104" r="2.8" fill="#ffd040"/></g>
+        <g class="pollen-stamen" style="--ps:2s;"><line x1="78" y1="97" x2="78" y2="108" stroke="#b08000" stroke-width="1.2"/><circle cx="78" cy="109" r="2.8" fill="#ffd040"/></g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- SIDE FLOWER RIGHT -->
+  <div id="flower-right">
+    <svg viewBox="0 0 160 240" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="rg1" cx="50%" cy="0%" r="100%">
+          <stop offset="0%" stop-color="#ffe8ff"/>
+          <stop offset="100%" stop-color="#a020a0"/>
+        </radialGradient>
+      </defs>
+      <g class="main-stem" style="animation-delay:0.8s;">
+        <path d="M80 235 C78 198 74 155 78 125 C81 108 82 96 80 80" stroke="#2d6a18" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M78 155 C57 140 37 136 24 132 C42 125 64 133 78 148Z" fill="#2a6020" class="leaf-main2"/>
+        <path d="M80 125 C101 113 120 108 134 105 C118 98 98 107 80 122Z" fill="#2a6020" class="leaf-main"/>
+        <g style="transform-origin:80px 80px;">
+          <g class="petal-g" style="--pr:30deg;--pd:0.1s;--ptx:80px;--pty:80px;">
+            <path d="M80 80 C75 68 72 50 74 34 C76 24 79 18 80 15 C81 18 84 24 86 34 C88 50 85 68 80 80Z" fill="url(#rg1)" stroke="#9010a0" stroke-width="0.6"/>
+            <circle cx="78" cy="48" r="2" fill="#7010a0" opacity="0.6"/>
+            <circle cx="81" cy="35" r="1.5" fill="#7010a0" opacity="0.5"/>
+          </g>
+          <g class="petal-g" style="--pr:90deg;--pd:0.25s;--ptx:80px;--pty:80px;">
+            <path d="M80 80 C75 68 72 50 74 34 C76 24 79 18 80 15 C81 18 84 24 86 34 C88 50 85 68 80 80Z" fill="url(#rg1)" stroke="#9010a0" stroke-width="0.6"/>
+            <circle cx="78" cy="48" r="1.8" fill="#7010a0" opacity="0.55"/>
+          </g>
+          <g class="petal-g" style="--pr:150deg;--pd:0.4s;--ptx:80px;--pty:80px;">
+            <path d="M80 80 C75 68 72 50 74 34 C76 24 79 18 80 15 C81 18 84 24 86 34 C88 50 85 68 80 80Z" fill="url(#rg1)" stroke="#9010a0" stroke-width="0.6"/>
+          </g>
+          <g class="petal-g" style="--pr:210deg;--pd:0.55s;--ptx:80px;--pty:80px;">
+            <path d="M80 80 C75 68 72 50 74 34 C76 24 79 18 80 15 C81 18 84 24 86 34 C88 50 85 68 80 80Z" fill="url(#rg1)" stroke="#9010a0" stroke-width="0.6"/>
+          </g>
+          <g class="petal-g" style="--pr:270deg;--pd:0.7s;--ptx:80px;--pty:80px;">
+            <path d="M80 80 C75 68 72 50 74 34 C76 24 79 18 80 15 C81 18 84 24 86 34 C88 50 85 68 80 80Z" fill="url(#rg1)" stroke="#9010a0" stroke-width="0.6"/>
+          </g>
+          <g class="petal-g" style="--pr:330deg;--pd:0.85s;--ptx:80px;--pty:80px;">
+            <path d="M80 80 C75 68 72 50 74 34 C76 24 79 18 80 15 C81 18 84 24 86 34 C88 50 85 68 80 80Z" fill="url(#rg1)" stroke="#9010a0" stroke-width="0.6"/>
+          </g>
+        </g>
+        <circle cx="80" cy="80" r="10" fill="#fff8c0" stroke="#c09000" stroke-width="0.8"/>
+        <circle cx="80" cy="80" r="5" fill="#ffd040"/>
+        <g class="pollen-stamen" style="--ps:0.3s;"><line x1="80" y1="73" x2="80" y2="62" stroke="#b08000" stroke-width="1.2"/><circle cx="80" cy="61" r="2.8" fill="#ffd040"/></g>
+        <g class="pollen-stamen" style="--ps:0.7s;"><line x1="87" y1="76" x2="95" y2="67" stroke="#b08000" stroke-width="1.2"/><circle cx="96" cy="66" r="2.8" fill="#ffd040"/></g>
+        <g class="pollen-stamen" style="--ps:1.1s;"><line x1="73" y1="76" x2="65" y2="67" stroke="#b08000" stroke-width="1.2"/><circle cx="64" cy="66" r="2.8" fill="#ffd040"/></g>
+        <g class="pollen-stamen" style="--ps:1.5s;"><line x1="87" y1="84" x2="95" y2="93" stroke="#b08000" stroke-width="1.2"/><circle cx="96" cy="94" r="2.8" fill="#ffd040"/></g>
+        <g class="pollen-stamen" style="--ps:1.9s;"><line x1="73" y1="84" x2="65" y2="93" stroke="#b08000" stroke-width="1.2"/><circle cx="64" cy="94" r="2.8" fill="#ffd040"/></g>
+        <g class="pollen-stamen" style="--ps:0s;"><line x1="80" y1="87" x2="80" y2="98" stroke="#b08000" stroke-width="1.2"/><circle cx="80" cy="99" r="2.8" fill="#ffd040"/></g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- MAIN CENTER FLOWER -->
+  <div id="flower-cluster">
+    <svg viewBox="0 0 340 480" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="mg1" cx="50%" cy="0%" r="100%">
+          <stop offset="0%" stop-color="#fff0ff"/>
+          <stop offset="30%" stop-color="#f9b0ff"/>
+          <stop offset="100%" stop-color="#c040c8"/>
+        </radialGradient>
+        <radialGradient id="mg2" cx="50%" cy="0%" r="100%">
+          <stop offset="0%" stop-color="#fff4ff"/>
+          <stop offset="35%" stop-color="#fcc8ff"/>
+          <stop offset="100%" stop-color="#9820b0"/>
+        </radialGradient>
+        <radialGradient id="mgc" cx="50%" cy="50%">
+          <stop offset="0%" stop-color="#fffde0"/>
+          <stop offset="100%" stop-color="#e8a000"/>
+        </radialGradient>
+        <radialGradient id="halo" cx="50%" cy="50%">
+          <stop offset="0%" stop-color="rgba(220,100,220,0.3)"/>
+          <stop offset="100%" stop-color="rgba(220,100,220,0)"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Halo glow -->
+      <ellipse cx="170" cy="175" rx="90" ry="90" fill="url(#halo)">
+        <animate attributeName="rx" values="80;100;80" dur="3.5s" repeatCount="indefinite"/>
+        <animate attributeName="ry" values="80;100;80" dur="3.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.5;0.9;0.5" dur="3.5s" repeatCount="indefinite"/>
+      </ellipse>
+
+      <!-- Stem + Leaves -->
+      <g class="main-stem">
+        <path d="M170 472 C168 420 164 350 168 290 C171 260 172 240 170 210" stroke="#2d7a2d" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M170 472 C169 420 165 352 170 292 C172 262 173 242 171 212" stroke="#4a9a4a" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+        <!-- Bud -->
+        <path d="M170 295 C162 272 160 255 166 244 C169 238 172 238 174 244 C180 255 178 272 170 295Z" fill="#e080e8" stroke="#b040b8" stroke-width="1"/>
+        <line x1="170" y1="295" x2="174" y2="330" stroke="#2d7a2d" stroke-width="3.5"/>
+        <!-- Leaf Left -->
+        <g class="leaf-main" style="transform-origin:155px 330px;">
+          <path d="M160 330 C132 308 98 298 76 290 C102 282 140 294 164 318Z" fill="#2d7a2d" stroke="#1a5a1a" stroke-width="0.8"/>
+          <path d="M160 330 C136 312 106 302 80 293" stroke="#4a9a4a" stroke-width="1" fill="none" opacity="0.5"/>
+        </g>
+        <!-- Leaf Right -->
+        <g class="leaf-main2" style="transform-origin:185px 368px;">
+          <path d="M182 368 C210 346 248 335 272 328 C249 320 210 334 184 358Z" fill="#2d7a2d" stroke="#1a5a1a" stroke-width="0.8"/>
+          <path d="M182 368 C208 348 244 337 270 330" stroke="#4a9a4a" stroke-width="1" fill="none" opacity="0.5"/>
+        </g>
+        <!-- Small leaf -->
+        <g style="transform-origin:175px 260px; animation:leafSway 5s ease-in-out 2s infinite;">
+          <path d="M173 260 C194 248 214 244 228 241 C212 235 193 242 173 256Z" fill="#2d7a2d" stroke="#1a5a1a" stroke-width="0.7"/>
+        </g>
+      </g>
+
+      <!-- 6 Main Petals -->
+      <g style="transform-origin:170px 210px;">
+        <g class="petal-g" style="--pr:0deg;--pd:0s;--ptx:170px;--pty:210px;">
+          <path d="M170 210 C160 188 153 150 156 110 C158 88 166 72 170 66 C174 72 182 88 184 110 C187 150 180 188 170 210Z" fill="url(#mg1)" stroke="#c048c8" stroke-width="0.8"/>
+          <path d="M170 205 C170 175 170 130 170 70" stroke="#e070e8" stroke-width="0.8" fill="none" opacity="0.45"/>
+          <path d="M170 200 C164 172 158 130 157 92" stroke="#e070e8" stroke-width="0.5" fill="none" opacity="0.3"/>
+          <path d="M170 200 C176 172 182 130 183 92" stroke="#e070e8" stroke-width="0.5" fill="none" opacity="0.3"/>
+          <circle cx="164" cy="128" r="3.5" fill="#8018a8" opacity="0.65"/>
+          <circle cx="173" cy="108" r="2.8" fill="#8018a8" opacity="0.55"/>
+          <circle cx="167" cy="148" r="2.2" fill="#8018a8" opacity="0.45"/>
+          <circle cx="175" cy="88" r="2" fill="#8018a8" opacity="0.4"/>
+        </g>
+        <g class="petal-g" style="--pr:60deg;--pd:0.18s;--ptx:170px;--pty:210px;">
+          <path d="M170 210 C160 188 153 150 156 110 C158 88 166 72 170 66 C174 72 182 88 184 110 C187 150 180 188 170 210Z" fill="url(#mg2)" stroke="#a030b8" stroke-width="0.8"/>
+          <path d="M170 205 C170 175 170 130 170 70" stroke="#e070e8" stroke-width="0.8" fill="none" opacity="0.45"/>
+          <circle cx="166" cy="130" r="3.2" fill="#7010a8" opacity="0.6"/>
+          <circle cx="172" cy="108" r="2.5" fill="#7010a8" opacity="0.5"/>
+        </g>
+        <g class="petal-g" style="--pr:120deg;--pd:0.36s;--ptx:170px;--pty:210px;">
+          <path d="M170 210 C160 188 153 150 156 110 C158 88 166 72 170 66 C174 72 182 88 184 110 C187 150 180 188 170 210Z" fill="url(#mg1)" stroke="#c048c8" stroke-width="0.8"/>
+          <path d="M170 205 C170 175 170 130 170 70" stroke="#e070e8" stroke-width="0.8" fill="none" opacity="0.45"/>
+          <circle cx="164" cy="125" r="3.5" fill="#8018a8" opacity="0.6"/>
+          <circle cx="174" cy="105" r="2.8" fill="#8018a8" opacity="0.5"/>
+          <circle cx="168" cy="145" r="2.2" fill="#8018a8" opacity="0.45"/>
+        </g>
+        <g class="petal-g" style="--pr:180deg;--pd:0.54s;--ptx:170px;--pty:210px;">
+          <path d="M170 210 C160 188 153 150 156 110 C158 88 166 72 170 66 C174 72 182 88 184 110 C187 150 180 188 170 210Z" fill="url(#mg2)" stroke="#a030b8" stroke-width="0.8"/>
+          <path d="M170 205 C170 175 170 130 170 70" stroke="#e070e8" stroke-width="0.8" fill="none" opacity="0.45"/>
+          <circle cx="165" cy="132" r="3" fill="#7010a8" opacity="0.55"/>
+          <circle cx="173" cy="112" r="2.4" fill="#7010a8" opacity="0.45"/>
+        </g>
+        <g class="petal-g" style="--pr:240deg;--pd:0.72s;--ptx:170px;--pty:210px;">
+          <path d="M170 210 C160 188 153 150 156 110 C158 88 166 72 170 66 C174 72 182 88 184 110 C187 150 180 188 170 210Z" fill="url(#mg1)" stroke="#c048c8" stroke-width="0.8"/>
+          <path d="M170 205 C170 175 170 130 170 70" stroke="#e070e8" stroke-width="0.8" fill="none" opacity="0.45"/>
+          <circle cx="164" cy="128" r="3.5" fill="#8018a8" opacity="0.6"/>
+          <circle cx="172" cy="148" r="2.2" fill="#8018a8" opacity="0.45"/>
+        </g>
+        <g class="petal-g" style="--pr:300deg;--pd:0.9s;--ptx:170px;--pty:210px;">
+          <path d="M170 210 C160 188 153 150 156 110 C158 88 166 72 170 66 C174 72 182 88 184 110 C187 150 180 188 170 210Z" fill="url(#mg2)" stroke="#a030b8" stroke-width="0.8"/>
+          <path d="M170 205 C170 175 170 130 170 70" stroke="#e070e8" stroke-width="0.8" fill="none" opacity="0.45"/>
+          <circle cx="166" cy="130" r="3" fill="#7010a8" opacity="0.55"/>
+          <circle cx="175" cy="110" r="2.5" fill="#7010a8" opacity="0.5"/>
+        </g>
+      </g>
+
+      <!-- Center -->
+      <circle cx="170" cy="210" r="18" fill="url(#mgc)" stroke="#c08800" stroke-width="1"/>
+      <circle cx="170" cy="210" r="11" fill="#fffee0" opacity="0.7"/>
+
+      <!-- 6 Stamens -->
+      <g class="pollen-stamen" style="--ps:0s;"><line x1="170" y1="198" x2="170" y2="180" stroke="#c09000" stroke-width="1.8"/><circle cx="170" cy="178" r="5" fill="#ffe040"/><circle cx="170" cy="178" r="2" fill="#fff8a0"/></g>
+      <g class="pollen-stamen" style="--ps:0.35s;"><line x1="180" y1="201" x2="197" y2="188" stroke="#c09000" stroke-width="1.8"/><circle cx="198" cy="186" r="5" fill="#ffe040"/><circle cx="198" cy="186" r="2" fill="#fff8a0"/></g>
+      <g class="pollen-stamen" style="--ps:0.7s;"><line x1="180" y1="220" x2="196" y2="236" stroke="#c09000" stroke-width="1.8"/><circle cx="197" cy="238" r="5" fill="#ffe040"/><circle cx="197" cy="238" r="2" fill="#fff8a0"/></g>
+      <g class="pollen-stamen" style="--ps:1.05s;"><line x1="170" y1="224" x2="170" y2="244" stroke="#c09000" stroke-width="1.8"/><circle cx="170" cy="246" r="5" fill="#ffe040"/><circle cx="170" cy="246" r="2" fill="#fff8a0"/></g>
+      <g class="pollen-stamen" style="--ps:1.4s;"><line x1="160" y1="220" x2="144" y2="236" stroke="#c09000" stroke-width="1.8"/><circle cx="143" cy="238" r="5" fill="#ffe040"/><circle cx="143" cy="238" r="2" fill="#fff8a0"/></g>
+      <g class="pollen-stamen" style="--ps:1.75s;"><line x1="160" y1="201" x2="143" y2="188" stroke="#c09000" stroke-width="1.8"/><circle cx="142" cy="186" r="5" fill="#ffe040"/><circle cx="142" cy="186" r="2" fill="#fff8a0"/></g>
+
+      <!-- Ground -->
+      <ellipse cx="170" cy="472" rx="60" ry="10" fill="#2a4a12" opacity="0.7"/>
+      <ellipse cx="170" cy="470" rx="44" ry="6" fill="#3a6a1a" opacity="0.4"/>
+    </svg>
+  </div>
+
+  <!-- BUTTERFLIES container -->
+  <div id="butterflies"></div>
+
+  <!-- FIREFLIES container -->
+  <div id="fireflies"></div>
+
+  <!-- FALLING PETALS container -->
+  <div id="falling-petals"></div>
+
+</div><!-- end #garden -->
+
+<!-- MESSAGE BUTTON -->
+<button id="msg-btn">✦ Pesan Untukmu ✦</button>
+
+<!-- LOVE LETTER OVERLAY -->
+<div id="love-overlay">
+  <div id="love-card">
+    <div class="card-deco">✦ ✿ ✦</div>
+    <div class="card-title">Bunga Abadi</div>
+    <div class="card-sub">For the one who holds my heart,</div>
+    <div class="card-divider"></div>
+    <div class="card-body">
+      Like a lily that blooms eternally,<br>
+      so does my love for you, Asyifa—<br>
+      never withering, never fading,<br>
+      only growing more beautiful with each passing day.<br><br>
+      You are the most beautiful garden<br>
+      in all of my life..
+    </div>
+    <div class="card-from">— With Love, L —</div>
+    <br>
+    <button id="close-btn">✦ Tutup ✦</button>
+  </div>
+</div>
+
+<!-- TOOLTIP -->
+<div id="tooltip"></div>
+
+<script>
+/* ===== CURSOR ===== */
+const cur = document.getElementById('cursor');
+const trail = document.getElementById('cursor-trail');
+let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.left = mx + 'px';
+  cur.style.top  = my + 'px';
+  setTimeout(() => {
+    trail.style.left = mx + 'px';
+    trail.style.top  = my + 'px';
+  }, 80);
+});
+document.addEventListener('mousedown', () => cur.classList.add('big'));
+document.addEventListener('mouseup',   () => cur.classList.remove('big'));
+
+/* ===== STARS ===== */
+const canvas = document.getElementById('starsCanvas');
+const ctx = canvas.getContext('2d');
+let stars = [];
+
+function initStars() {
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight * 0.68;
+  stars = [];
+  for (let i = 0; i < 180; i++) {
+    stars.push({
+      x:   Math.random() * canvas.width,
+      y:   Math.random() * canvas.height,
+      r:   Math.random() * 1.8 + 0.3,
+      a:   Math.random(),
+      da:  Math.random() * 0.008 + 0.003,
+      dir: Math.random() < 0.5 ? 1 : -1
+    });
+  }
+}
+
+function drawStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(s => {
+    s.a += s.da * s.dir;
+    if (s.a > 1 || s.a < 0.05) s.dir *= -1;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,245,255,${s.a})`;
+    ctx.shadowColor = 'rgba(255,200,255,0.8)';
+    ctx.shadowBlur  = 4;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+
+initStars();
+drawStars();
+window.addEventListener('resize', initStars);
+
+/* ===== BUTTERFLIES ===== */
+const bfContainer = document.getElementById('butterflies');
+const bfData = [
+  { x:'15%', y:'40%', bx1:'6vw',  by1:'-4vh', bx2:'12vw',  by2:'2vh',  bx3:'4vw',  by3:'6vh',  bf:'14s', bfd:'0s', c:'#e890e8' },
+  { x:'70%', y:'35%', bx1:'-5vw', by1:'3vh',  bx2:'-10vw', by2:'-2vh', bx3:'-4vw', by3:'4vh',  bf:'11s', bfd:'3s', c:'#c050d8' },
+  { x:'45%', y:'22%', bx1:'8vw',  by1:'5vh',  bx2:'3vw',   by2:'-4vh', bx3:'-3vw', by3:'2vh',  bf:'16s', bfd:'6s', c:'#f0a8f0' },
+];
+
+bfData.forEach(b => {
+  const d = document.createElement('div');
+  d.className = 'butterfly';
+  d.style.cssText = `
+    left:${b.x}; top:${b.y};
+    --bf:${b.bf}; --bfd:${b.bfd};
+    --bx1:${b.bx1}; --by1:${b.by1};
+    --bx2:${b.bx2}; --by2:${b.by2};
+    --bx3:${b.bx3}; --by3:${b.by3};
+  `;
+  const sz = Math.random() * 10 + 28;
+  d.innerHTML = `
+    <svg width="${sz}" height="${sz * 0.7}" viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">
+      <g class="bwing">
+        <ellipse cx="12" cy="12" rx="11" ry="8" fill="${b.c}" opacity="0.8" transform="rotate(-20,12,14)"/>
+        <ellipse cx="28" cy="12" rx="11" ry="8" fill="${b.c}" opacity="0.8" transform="rotate(20,28,14)"/>
+        <ellipse cx="10" cy="20" rx="8" ry="5" fill="${b.c}" opacity="0.65" transform="rotate(15,10,18)"/>
+        <ellipse cx="30" cy="20" rx="8" ry="5" fill="${b.c}" opacity="0.65" transform="rotate(-15,30,18)"/>
+      </g>
+      <ellipse cx="20" cy="14" rx="2" ry="8" fill="#3a0050"/>
+      <line x1="18" y1="8" x2="12" y2="2" stroke="#3a0050" stroke-width="0.8"/>
+      <line x1="22" y1="8" x2="28" y2="2" stroke="#3a0050" stroke-width="0.8"/>
+      <circle cx="12" cy="2" r="1.2" fill="#3a0050"/>
+      <circle cx="28" cy="2" r="1.2" fill="#3a0050"/>
+    </svg>`;
+  bfContainer.appendChild(d);
+});
+
+/* ===== FIREFLIES ===== */
+const ffContainer = document.getElementById('fireflies');
+for (let i = 0; i < 22; i++) {
+  const ff = document.createElement('div');
+  ff.className = 'firefly';
+  const fx1 = (Math.random() * 80 - 40).toFixed(0);
+  const fy1 = (Math.random() * 60 - 30).toFixed(0);
+  const fx2 = (Math.random() * 80 - 40).toFixed(0);
+  const fy2 = (Math.random() * 60 - 30).toFixed(0);
+  ff.style.cssText = `
+    left:${Math.random() * 90 + 5}%;
+    top:${Math.random() * 40 + 28}%;
+    --ffm:${(Math.random() * 7 + 4).toFixed(1)}s;
+    --ffd:${(Math.random() * 5).toFixed(1)}s;
+    --ffgd:${(Math.random() * 2).toFixed(1)}s;
+    --fx1:${fx1}px; --fy1:${fy1}px;
+    --fx2:${fx2}px; --fy2:${fy2}px;
+  `;
+  ffContainer.appendChild(ff);
+}
+
+/* ===== FALLING PETALS ===== */
+const fpContainer = document.getElementById('falling-petals');
+const fpColors = ['#f9b8ff','#fcd2ff','#e090e0','#c050c0','#f0d0ff'];
+for (let i = 0; i < 16; i++) {
+  const fp = document.createElement('div');
+  fp.className = 'fall-petal';
+  const sz = Math.random() * 10 + 6;
+  const c  = fpColors[Math.floor(Math.random() * fpColors.length)];
+  const rot = (Math.random() * 720 - 360).toFixed(0);
+  const dx  = (Math.random() * 100 - 50).toFixed(0);
+  fp.style.cssText = `
+    width:${sz}px; height:${sz * 0.7}px;
+    background:${c}; opacity:0.5;
+    left:${Math.random() * 100}vw;
+    --fpd:${(Math.random() * 9 + 6).toFixed(1)}s;
+    --fpde:${(Math.random() * 12).toFixed(1)}s;
+    --rot:${rot}deg; --dx:${dx}px;
+  `;
+  fpContainer.appendChild(fp);
+}
+
+/* ===== PARTICLE HELPERS ===== */
+function spawnSparks(x, y) {
+  const cols = ['#ffe040','#ff99ff','#fff0ff','#ffccff','#c8f0ff','#ffa8ff'];
+  for (let i = 0; i < 16; i++) {
+    const sp  = document.createElement('div');
+    sp.className = 'spark-p';
+    const sz  = Math.random() * 6 + 3;
+    const ang = (i / 16) * Math.PI * 2;
+    const d   = Math.random() * 55 + 18;
+    const c   = cols[Math.floor(Math.random() * cols.length)];
+    sp.style.cssText = `
+      width:${sz}px; height:${sz}px;
+      background:${c};
+      left:${x}px; top:${y}px;
+      --spx:${(Math.cos(ang) * d).toFixed(0)}px;
+      --spy:${(Math.sin(ang) * d).toFixed(0)}px;
+    `;
+    document.body.appendChild(sp);
+    setTimeout(() => sp.remove(), 950);
+  }
+}
+
+function spawnHearts(x, y) {
+  const emojis = ['❤️','💜','🌸','💕','🌷'];
+  for (let i = 0; i < 4; i++) {
+    const h  = document.createElement('div');
+    h.className = 'heart-r';
+    const hx = (Math.random() * 80 - 40).toFixed(0);
+    const hy = (Math.random() * 20 - 10).toFixed(0);
+    h.textContent = emojis[i % emojis.length];
+    h.style.cssText = `
+      left:${x + (+hx)}px; top:${y}px;
+      --hx:${hx}px; --hy:${hy}px;
+      animation-delay:${(i * 0.1).toFixed(2)}s;
+    `;
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 1500);
+  }
+}
+
+function spawnRipple(x, y) {
+  const r = document.createElement('div');
+  r.className = 'ripple';
+  r.style.left = x + 'px';
+  r.style.top  = y + 'px';
+  document.body.appendChild(r);
+  setTimeout(() => r.remove(), 1000);
+}
+
+/* ===== FLOWER CLICK INTERACTION ===== */
+function flowerClick(el) {
+  el.addEventListener('click', function () {
+    const rect = el.getBoundingClientRect();
+    const cx = rect.left + rect.width  / 2;
+    const cy = rect.top  + rect.height / 3;
+    spawnSparks(cx, cy);
+    spawnHearts(cx, cy);
+    spawnRipple(cx, cy);
+    const svgEl = el.querySelector('svg');
+    svgEl.style.filter = 'drop-shadow(0 0 60px rgba(255,80,255,0.95))';
+    setTimeout(() => { svgEl.style.filter = ''; }, 700);
+  });
+}
+flowerClick(document.getElementById('flower-cluster'));
+flowerClick(document.getElementById('flower-left'));
+flowerClick(document.getElementById('flower-right'));
+
+/* ===== TOOLTIP ===== */
+const tooltip   = document.getElementById('tooltip');
+const tipEls    = [
+  document.getElementById('flower-cluster'),
+  document.getElementById('flower-left'),
+  document.getElementById('flower-right'),
+];
+const tipTexts  = [
+  'Lily ungu — bunga keabadian',
+  'Lily cantik untukmu',
+  'Mekar hanya untukmu',
+];
+tipEls.forEach((el, i) => {
+  el.addEventListener('mouseenter', () => {
+    tooltip.textContent = tipTexts[i];
+    tooltip.style.opacity = '1';
+  });
+  el.addEventListener('mousemove', e => {
+    tooltip.style.left = e.clientX + 'px';
+    tooltip.style.top  = e.clientY + 'px';
+  });
+  el.addEventListener('mouseleave', () => { tooltip.style.opacity = '0'; });
+});
+
+/* ===== MESSAGE BUTTON ===== */
+const msgBtn  = document.getElementById('msg-btn');
+const overlay = document.getElementById('love-overlay');
+const closeBtn = document.getElementById('close-btn');
+
+msgBtn.addEventListener('click', () => {
+  overlay.classList.add('active');
+  spawnSparks(window.innerWidth / 2, window.innerHeight / 2);
+  spawnHearts(window.innerWidth / 2, window.innerHeight * 0.4);
+});
+closeBtn.addEventListener('click', () => overlay.classList.remove('active'));
+overlay.addEventListener('click', e => {
+  if (e.target === overlay) overlay.classList.remove('active');
+});
+
+/* ===== CURSOR SPARKLE ON MOVE ===== */
+let lastSpark = 0;
+document.addEventListener('mousemove', e => {
+  const now = Date.now();
+  if (now - lastSpark < 120) return;
+  lastSpark = now;
+  if (Math.random() > 0.35) return;
+  const s = document.createElement('div');
+  s.className = 'spark-p';
+  s.style.cssText = `
+    width:5px; height:5px;
+    background:rgba(220,150,255,0.9);
+    left:${e.clientX}px; top:${e.clientY}px;
+    --spx:${(Math.random() * 30 - 15).toFixed(0)}px;
+    --spy:${(Math.random() * 30 - 15).toFixed(0)}px;
+  `;
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 750);
+});
+
+/* ===== RESIZE ===== */
+window.addEventListener('resize', () => {
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight * 0.68;
+});
+</script>
+</body>
+</html>
